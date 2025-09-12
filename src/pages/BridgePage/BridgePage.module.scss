@@ -1,0 +1,10 @@
+.card {
+  &:focus-within {
+    border-color: var(--mantine-color-thorra-filled);
+    background: rgba(#caa100, 0.1);
+
+    .input input {
+      color: var(--mantine-color-thorra-9) !important;
+    }
+  }
+}

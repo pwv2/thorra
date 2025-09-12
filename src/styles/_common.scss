@@ -1,0 +1,6 @@
+@function rhythm($n) {
+  @return 8px * $n;
+}
+
+$app-bg: #000;
+$app-fg: #fff;
