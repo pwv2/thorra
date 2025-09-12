@@ -20,8 +20,12 @@ export default function BridgePage() {
   const [isVechainBalanceFetching] = useState(false);
 
   return (
-    <Container size="30rem" py="5rem">
+    <Container size="30rem" py="2rem">
       <Stack gap="md">
+        <Stack gap="0" mb="lg" ta="center">
+          <Title order={2}>Bridge Assets</Title>
+          <Text c="dimmed">Transfer your tokens between VeChain and Thorra seamlessly</Text>
+        </Stack>
         <Card withBorder radius="lg" mb="xs">
           <Stack gap="lg">
             <Flex gap="xs" align="center" style={{ userSelect: "none" }}>

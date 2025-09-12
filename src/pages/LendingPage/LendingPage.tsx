@@ -123,9 +123,7 @@ export default function LendingPage() {
         <Stack gap="lg">
           {/* Header */}
           <div>
-            <Title order={2} mb="xs">
-              Lending Markets
-            </Title>
+            <Title order={2}>Lending Markets</Title>
             <Text c="dimmed">Supply or borrow assets to earn yield</Text>
           </div>
 
@@ -164,7 +162,7 @@ export default function LendingPage() {
             <Table>
               <Table.Thead>
                 <Table.Tr>
-                  <Table.Th>Asset</Table.Th>
+                  <Table.Th pl="md">Asset</Table.Th>
                   <Table.Th>Total Supply</Table.Th>
                   <Table.Th>Supply APY</Table.Th>
                   <Table.Th>Total Borrow</Table.Th>

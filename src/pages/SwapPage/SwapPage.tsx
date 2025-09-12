@@ -60,10 +60,14 @@ export default function SwapPage() {
   };
 
   return (
-    <Container size="30rem" py="5rem">
+    <Container size="30rem" py="2rem">
       <Stack gap="md">
+        <Stack gap="0" mb="lg" ta="center">
+          <Title order={2}>Swap Tokens</Title>
+          <Text c="dimmed">Trade crypto assets instantly at the best rates</Text>
+        </Stack>
         <Card withBorder radius="lg" className={s.card}>
-          <Flex align="center" justify="space-between" mb="md">
+          <Flex align="center" justify="space-between">
             <Title order={6} c="dimmed">
               From
             </Title>
@@ -117,7 +121,7 @@ export default function SwapPage() {
           </UnstyledButton>
         </Center>
         <Card withBorder radius="lg" className={s.card}>
-          <Flex align="center" justify="space-between" mb="md">
+          <Flex align="center" justify="space-between">
             <Title order={6} c="dimmed">
               To
             </Title>

@@ -63,12 +63,8 @@ export default function EarnPage() {
       <Stack gap="xl">
         {/* Header */}
         <div>
-          <Title order={2} mb="xs">
-            Earn Opportunities
-          </Title>
-          <Text c="dimmed" size="lg">
-            Discover the best yield opportunities across DeFi protocols
-          </Text>
+          <Title order={2}>Earn Opportunities</Title>
+          <Text c="dimmed">Discover the best yield opportunities across DeFi protocols</Text>
         </div>
 
         {/* Stats Overview */}
@@ -116,6 +112,7 @@ export default function EarnPage() {
               placeholder="Search opportunities..."
               leftSection={<IconSearch size={16} />}
               size="sm"
+              radius="md"
             />
             <Select
               placeholder="Filter by platform"
@@ -123,12 +120,14 @@ export default function EarnPage() {
               defaultValue="All Platforms"
               leftSection={<IconFilter size={16} />}
               size="sm"
+              radius="md"
             />
             <Select
               placeholder="Filter by type"
               data={["All Types", "Liquidity Pool", "Lending", "Staking"]}
               defaultValue="All Types"
               size="sm"
+              radius="md"
             />
           </Group>
         </Card>
@@ -138,7 +137,7 @@ export default function EarnPage() {
           <Table>
             <Table.Thead>
               <Table.Tr>
-                <Table.Th>Opportunity</Table.Th>
+                <Table.Th pl="md">Opportunity</Table.Th>
                 <Table.Th>Platform</Table.Th>
                 <Table.Th>Type</Table.Th>
                 <Table.Th>APR</Table.Th>
@@ -205,7 +204,7 @@ export default function EarnPage() {
                   </Table.Td>
                   <Table.Td>
                     <Flex align="center" justify="flex-end" gap="sm">
-                      <Button size="compact-sm" variant="light">
+                      <Button size="compact-xs" variant="light">
                         View Details
                       </Button>
                     </Flex>
