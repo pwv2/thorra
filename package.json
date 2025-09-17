@@ -8,8 +8,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/roboto": "^5.2.6",
-    "@fontsource-variable/roboto-mono": "^5.2.6",
+    "@fontsource-variable/funnel-display": "^5.2.7",
+    "@fontsource/poppins": "^5.2.6",
     "@mantine/core": "^8.3.1",
     "@mantine/hooks": "^8.3.1",
     "@tabler/icons-react": "^3.34.1",

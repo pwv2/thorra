@@ -8,10 +8,10 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/roboto':
-        specifier: ^5.2.6
-        version: 5.2.6
-      '@fontsource-variable/roboto-mono':
+      '@fontsource-variable/funnel-display':
+        specifier: ^5.2.7
+        version: 5.2.7
+      '@fontsource/poppins':
         specifier: ^5.2.6
         version: 5.2.6
       '@mantine/core':
@@ -336,11 +336,11 @@ packages:
   '@floating-ui/utils@0.2.10':
     resolution: {integrity: sha512-aGTxbpbg8/b5JfU1HXSrbH3wXZuLPJcNEcZQFMxLs3oSzgtVu6nFPkbbGGUvBcUjKV2YyB9Wxxabo+HEH9tcRQ==}
 
-  '@fontsource-variable/roboto-mono@5.2.6':
-    resolution: {integrity: sha512-U9iAWyACe0BkE8CpzBvvQnGSoFKXwuVmwC2zT3u66xe5EXfGsWmKtem+4xQHgvXazC6wq/m3hPJ5jjqgIkkTUQ==}
+  '@fontsource-variable/funnel-display@5.2.7':
+    resolution: {integrity: sha512-mXC9Y5FXq2MFekdccsIEudPqDf54HDguqUHtgtBtJVhjub6IT7LWG7NxuzK6G0mN9l5ANF5uLlRYQeFhu3gu1w==}
 
-  '@fontsource-variable/roboto@5.2.6':
-    resolution: {integrity: sha512-bKgCwHdRcUcHPmypU5oih+OnTQUnZ7XBoztJ0W2X+m7WRYITTWnnnQBDPAKbOwiemU/yJHGg+lD03M60BGuuGg==}
+  '@fontsource/poppins@5.2.6':
+    resolution: {integrity: sha512-NFr0121+vWCfzLDVvSZOzwAjRUaNj6QHA9gtUh/KHHoWf1Qn23EkwVFs63XZ6UtF5K1b3UNmCx77YEMGgV7BOQ==}
 
   '@jridgewell/gen-mapping@0.3.13':
     resolution: {integrity: sha512-2kkt/7niJ6MgEPxF0bYdQ6etZaA+fQvDcLKckhy1yIQOzaoKjBBjSj63/aLVjYE3qhRt5dvM+uUyfCg6UKCBbA==}
@@ -1652,9 +1652,9 @@ snapshots:
 
   '@floating-ui/utils@0.2.10': {}
 
-  '@fontsource-variable/roboto-mono@5.2.6': {}
+  '@fontsource-variable/funnel-display@5.2.7': {}
 
-  '@fontsource-variable/roboto@5.2.6': {}
+  '@fontsource/poppins@5.2.6': {}
 
   '@jridgewell/gen-mapping@0.3.13':
     dependencies:

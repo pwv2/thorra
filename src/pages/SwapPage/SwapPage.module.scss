@@ -18,17 +18,6 @@
   }
 }
 
-.amountInput {
-  .mantine-Input-input {
-    font-weight: 600;
-    letter-spacing: -0.02em;
-
-    &::placeholder {
-      color: rgba(255, 255, 255, 0.3);
-    }
-  }
-}
-
 .balanceText {
   font-variant-numeric: tabular-nums;
   transition: color 0.2s ease;

@@ -1,5 +1,8 @@
-import "@fontsource-variable/roboto";
-import "@fontsource-variable/roboto-mono";
+import "@fontsource-variable/funnel-display";
+import "@fontsource/poppins/400.css";
+import "@fontsource/poppins/500.css";
+import "@fontsource/poppins/600.css";
+import "@fontsource/poppins/700.css";
 import "@mantine/core/styles.css";
 
 import { createTheme, MantineProvider } from "@mantine/core";
@@ -7,7 +10,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
-import PageLayout from "./layouts/PageLayout";
+import DappLayout from "./layouts/DappLayout";
 import BridgePage from "./pages/BridgePage";
 import EarnPage from "./pages/EarnPage/EarnPage";
 import LandingPage from "./pages/LandingPage";
@@ -19,12 +22,12 @@ const queryClient = new QueryClient();
 
 const router = createBrowserRouter([
   {
-    element: <PageLayout />,
+    path: "/",
+    element: <LandingPage />,
+  },
+  {
+    element: <DappLayout />,
     children: [
-      {
-        path: "/",
-        element: <LandingPage />,
-      },
       {
         path: "/swap",
         element: <SwapPage />,
@@ -41,28 +44,28 @@ const router = createBrowserRouter([
         path: "/earn",
         element: <EarnPage />,
       },
-      {
-        path: "*",
-        element: <NotMatchPage />,
-      },
     ],
+  },
+  {
+    path: "*",
+    element: <NotMatchPage />,
   },
 ]);
 
 const theme = createTheme({
-  fontFamily: "Roboto Variable, sans-serif",
+  fontFamily: "Poppins, sans-serif",
   colors: {
     thorra: [
-      "#fffbe0",
-      "#fff6ca",
-      "#ffeb99",
-      "#ffe063",
-      "#ffd736",
-      "#ffd013",
-      "#ffce01",
-      "#e3b600",
-      "#caa100",
-      "#af8b00",
+      "#dcffff",
+      "#c8ffff",
+      "#98fcff",
+      "#62fafe",
+      "#46f8fd",
+      "#1af6fd",
+      "#00f6fd",
+      "#00dbe1",
+      "#00c3c9",
+      "#00a9af",
     ],
   },
   primaryColor: "thorra",

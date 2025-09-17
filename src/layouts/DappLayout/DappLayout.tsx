@@ -1,6 +1,6 @@
-import { clsx } from "clsx";
+import clsx from "clsx";
 import { Link, Outlet, useLocation } from "react-router-dom";
-import s from "./PageLayout.module.scss";
+import s from "./DappLayout.module.scss";
 
 export default function PageLayout() {
   const location = useLocation();
@@ -20,22 +20,37 @@ export default function PageLayout() {
             <Link className={s.nav__logo} to="/">
               Thorra
             </Link>
-            <Link className={clsx(s.nav__link, isActive("/swap") && s.active)} to="/swap">
+            <Link
+              className={clsx(s.nav__link, isActive("/swap") && s.active)}
+              to="/swap"
+            >
               Swap
             </Link>
-            <Link className={clsx(s.nav__link, isActive("/lending") && s.active)} to="/lending">
+            <Link
+              className={clsx(s.nav__link, isActive("/lending") && s.active)}
+              to="/lending"
+            >
               Lending
             </Link>
-            <Link className={clsx(s.nav__link, isActive("/stableco") && s.active)} to="/stableco">
+            <Link
+              className={clsx(s.nav__link, isActive("/stableco") && s.active)}
+              to="/stableco"
+            >
               StableCoin
             </Link>
-            <Link className={clsx(s.nav__link, isActive("/earn") && s.active)} to="/earn">
+            <Link
+              className={clsx(s.nav__link, isActive("/earn") && s.active)}
+              to="/earn"
+            >
               Earn
             </Link>
           </div>
           <div className={s.nav__right}>
             <div className={s.nav__link}>Docs</div>
-            <Link className={clsx(s.nav__link, isActive("/bridge") && s.active)} to="/bridge">
+            <Link
+              className={clsx(s.nav__link, isActive("/bridge") && s.active)}
+              to="/bridge"
+            >
               Bridge
             </Link>
             <div className={s.nav__link}>ThorraScan</div>
