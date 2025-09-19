@@ -1,4 +1,3 @@
-import o from "~/styles/objects.module.scss";
 import s from "./LandingPage.module.scss";
 
 export default function LandingPage() {
@@ -37,9 +36,6 @@ export default function LandingPage() {
             (RWA), empowering communities and developers to build dApps that
             drive meaningful change.
           </p>
-          <a href="#" className={o.gradientButton}>
-            Join Now
-          </a>
         </div>
       </section>
 

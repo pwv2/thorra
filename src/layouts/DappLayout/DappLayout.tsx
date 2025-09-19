@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { Link, Outlet, useLocation } from "react-router-dom";
+import IconLogo from "../../assets/logo.svg?react";
 import s from "./DappLayout.module.scss";
 
 export default function PageLayout() {
@@ -18,7 +19,7 @@ export default function PageLayout() {
         <div className={s.nav__container}>
           <div className={s.nav__left}>
             <Link className={s.nav__logo} to="/">
-              Thorra
+              <IconLogo />
             </Link>
             <Link
               className={clsx(s.nav__link, isActive("/swap") && s.active)}

@@ -1,32 +1,18 @@
-@use "~/styles/global.scss";
-
-$primary-color: #ffd013; // thorra[5]
-$secondary-color: #ffce01; // thorra[6]
-$accent-color: #caa100; // thorra[8]
-
 .nav {
-  padding-top: rhythm(2);
-  padding-bottom: rhythm(2);
-  background: rgba(#000, 0.9);
+  padding-top: rhythm(3);
+  padding-bottom: rhythm(3);
   backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(#fff, 0.08);
   position: sticky;
   top: 0;
   z-index: 100;
 
   &__logo {
-    color: #000;
-    background: $primary-color;
-    padding: rhythm(0.125) rhythm(1);
-    border-radius: 0.25rem;
-    font-weight: 700;
-    font-size: 0.875rem;
-    text-decoration: none;
-    transition: all 0.2s ease;
+    margin-right: rhythm(2);
 
-    &:hover {
-      background: $secondary-color;
-      transform: translateY(-1px);
+    > svg {
+      height: 32px;
+      position: relative;
+      top: -3px;
     }
   }
 
@@ -46,27 +32,21 @@ $accent-color: #caa100; // thorra[8]
   }
 
   &__link {
-    font-family: "Roboto Variable", sans-serif;
-    font-size: 0.9rem;
+    font-size: 16px;
     line-height: 1;
     cursor: pointer;
-    color: rgba(#fff, 0.7);
+    color: #fff;
     text-decoration: none;
     border-radius: 0.25rem;
     font-weight: 500;
     transition: all 0.2s ease;
     position: relative;
-
-    &:hover {
-      color: rgba(#fff, 0.9);
-      background: rgba(#fff, 0.05);
-    }
+    font-family: $font-2;
+    color: #fff;
 
     &:active,
     &.active {
-      color: $primary-color;
-      background: rgba($primary-color, 0.08);
-
+      color: $primary-1;
       &::after {
         content: "";
         position: absolute;
@@ -75,12 +55,11 @@ $accent-color: #caa100; // thorra[8]
         transform: translateX(-50%);
         width: 3px;
         height: 3px;
-        background: $primary-color;
+        background: $primary-1;
         border-radius: 50%;
       }
     }
   }
-
   &__right {
     display: flex;
     align-items: center;

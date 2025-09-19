@@ -1,0 +1,72 @@
+.button {
+  height: rhythm(7);
+  padding: 0 1px 1px;
+  backdrop-filter: blur(20px);
+  background-color: #000;
+  transition: background-color 0.35s;
+
+  &__inner {
+    height: 100%;
+    width: 100%;
+    padding-top: 4px;
+    font-size: 15px;
+    letter-spacing: -0.1px;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 4px #17183d7e;
+    font-weight: 600;
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 1px;
+      background: rgba(#000, 0.4);
+    }
+  }
+
+  &.p1 {
+    border-top: 1px solid $primary-1;
+    background: radial-gradient(
+      102.38% 100% at 50% 100%,
+      rgba(0, 255, 255, 0.65) 0%,
+      rgba(0, 255, 255, 0.05) 100%
+    );
+  }
+
+  &.p1 &__inner {
+    color: #73faff;
+    background: radial-gradient(
+      102.38% 100% at 50% 100%,
+      rgba(0, 255, 255, 0.65) 0%,
+      rgba(0, 255, 255, 0.05) 100%
+    );
+  }
+
+  &.p2 {
+    border-top: 1px solid $primary-2;
+    background: radial-gradient(
+      102.38% 100% at 50% 100%,
+      #a998fe 0%,
+      rgba(100, 37, 246, 0.05) 100%
+    );
+  }
+
+  &.p2 &__inner {
+    color: #baa3ff;
+    background: radial-gradient(
+      102.38% 100% at 50% 100%,
+      #a998fe 0%,
+      rgba(100, 37, 246, 0.05) 100%
+    );
+  }
+}
+
+.button:hover {
+  background-color: #000;
+}
+
+.button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}

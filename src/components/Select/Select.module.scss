@@ -1,0 +1,62 @@
+.select {
+  display: inline-flex;
+}
+
+.trigger {
+  padding: 5px 10px;
+  border: 1px solid #44f8fe14;
+  background: #44f8fe14;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.label {
+  padding-top: 2px;
+  line-height: 1;
+}
+
+.icon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+}
+
+.popover {
+  border: 1px solid #44f8fe14;
+  background: #000;
+  padding: 4px;
+}
+
+.listbox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  outline: none;
+}
+
+.option {
+  padding: 6px 8px;
+  cursor: pointer;
+  outline: none;
+  font-size: 14px;
+  line-height: 16px;
+}
+
+.optionInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.option[data-focused] {
+  background: #44f8fe14;
+}

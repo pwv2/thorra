@@ -1,154 +1,90 @@
-import {
-  Button,
-  Card,
-  Container,
-  Flex,
-  Group,
-  NumberInput,
-  Stack,
-  Text,
-  Title,
-  UnstyledButton,
-} from "@mantine/core";
-import { IconArrowsSort, IconRefresh } from "@tabler/icons-react";
+import clsx from "clsx";
 import { useState } from "react";
+import IconSwap from "~/assets/swap.svg?react";
+import IconThorra from "~/assets/thorra.svg?react";
+import IconVechain from "~/assets/vechain.svg?react";
+import { Button } from "~/components/Button";
+import { Card } from "~/components/Card";
+import { Input } from "~/components/Input";
+import { Select } from "~/components/Select";
+import { Stack } from "~/components/Stack";
+import { GradientTitle } from "~/components/Title";
 import s from "./BridgePage.module.scss";
 
 export default function BridgePage() {
-  const [amount, setAmount] = useState("");
-  const [direction, setDirection] = useState<"deposit" | "withdraw">("deposit");
-  const [isVechainBalanceFetching] = useState(false);
+  const [token, setToken] = useState("VET");
 
   return (
-    <Container size="30rem" py="2rem">
-      <Stack gap="md">
-        <Stack gap="0" mb="lg" ta="center">
-          <Title order={2}>Bridge Assets</Title>
-          <Text c="dimmed">Transfer your tokens between VeChain and Thorra seamlessly</Text>
+    <div className={s.page}>
+      <Card className={s.card}>
+        <GradientTitle className={s.title}>Thorra Bridge</GradientTitle>
+        <Stack>
+          <div className={clsx(s.bridgeChains, s.box)}>
+            <div className={s.bridgeEntry}>
+              <div className={s.bridgeEntry__icon}>
+                <IconVechain />
+              </div>
+              <div className={s.bridgeEntry__title}>From</div>
+              <div className={clsx(s.bridgeEntry__chain, s.vechain)}>
+                Vechain
+              </div>
+            </div>
+            <div className={s.bridgeArrow}>
+              <IconSwap />
+            </div>
+            <div className={s.bridgeEntry}>
+              <div className={s.bridgeEntry__icon}>
+                <IconThorra />
+              </div>
+              <div className={s.bridgeEntry__title}>To</div>
+              <div className={clsx(s.bridgeEntry__chain, s.thorra)}>Thorra</div>
+            </div>
+          </div>
+          <div>
+            <label className={clsx(s.amount, s.box)}>
+              <div className={s.amount__left}>
+                <strong className={s.amount__title}>Amount</strong>
+                <Input className={s.amount__input} placeholder="0" unstyle />
+              </div>
+              <div className={s.amount__right}>
+                <Select
+                  items={[
+                    { label: "VET", value: "VET", icon: <IconVechain /> },
+                    { label: "XXX", value: "XXX", icon: <IconVechain /> },
+                    { label: "YYY", value: "YYY", icon: <IconVechain /> },
+                    { label: "ZZZ", value: "ZZZ", icon: <IconVechain /> },
+                  ]}
+                  selectedKey={token}
+                  onChange={setToken}
+                />
+              </div>
+            </label>
+            <span className={s.amount__balance}>Balance: 0 VET</span>
+          </div>
+          <div className={s.group}>
+            <Button
+              className={s.group__buttonInner}
+              outerClassName={s.group__buttonOuter}
+            >
+              <IconVechain />
+              <span>Connect VeChain Wallet</span>
+            </Button>
+            <Button
+              className={s.group__buttonInner}
+              outerClassName={s.group__buttonOuter}
+              variant="p2"
+            >
+              <IconThorra />
+              <span>Connect Thorra Wallet</span>
+            </Button>
+          </div>
         </Stack>
-        <Card withBorder radius="lg" mb="xs">
-          <Stack gap="lg">
-            <Flex gap="xs" align="center" style={{ userSelect: "none" }}>
-              <Card withBorder radius="lg" p="sm" flex="1">
-                <Group gap="xs">
-                  <span
-                    style={{
-                      width: 40,
-                      height: 40,
-                      background: "rgba(255, 255, 255, .1)",
-                      borderRadius: "50%",
-                    }}
-                  />
-                  <Stack gap="0">
-                    <Text fz="sm" c="gray.6">
-                      From
-                    </Text>
-                    <Title order={5}>{direction === "deposit" ? "VeChain" : "Thorra"}</Title>
-                  </Stack>
-                </Group>
-              </Card>
-              <IconArrowsSort
-                onClick={() => setDirection(direction === "deposit" ? "withdraw" : "deposit")}
-                style={{ cursor: "pointer", transform: "rotate(90deg)" }}
-              />
-              <Card withBorder radius="lg" p="sm" flex="1">
-                <Group gap="xs">
-                  <span
-                    style={{
-                      width: 40,
-                      height: 40,
-                      background: "rgba(255, 255, 255, .1)",
-                      borderRadius: "50%",
-                    }}
-                  />
-                  <Stack gap="0">
-                    <Text fz="sm" c="gray.6">
-                      To
-                    </Text>
-                    <Title order={5}>{direction === "deposit" ? "Thorra" : "VeChain"}</Title>
-                  </Stack>
-                </Group>
-              </Card>
-            </Flex>
 
-            <Card withBorder radius="lg" py="4" pr="sm" pl="md" flex="1" className={s.card}>
-              <Title order={5} mt="8" fw="500">
-                Amount:
-              </Title>
-              <NumberInput
-                className={s.input}
-                placeholder="0"
-                size="lg"
-                radius="lg"
-                mt="2"
-                value={amount}
-                onChange={(v) => setAmount(v.toString())}
-                rightSectionWidth="auto"
-                rightSection={
-                  <Text mr="xs" size="xl">
-                    VET
-                  </Text>
-                }
-                rightSectionPointerEvents="auto"
-                styles={{
-                  input: {
-                    border: "none",
-                    background: "transparent",
-                    padding: 0,
-                    fontSize: "1.75rem",
-                  },
-                }}
-              />
-              {direction === "deposit" ? (
-                <Group justify="flex-end" align="center" gap="xs" px="xs">
-                  <Text size="sm" c="gray.6">
-                    Balance:{" "}
-                  </Text>
-                  <UnstyledButton
-                    style={{
-                      width: 16,
-                      height: 16,
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                    disabled={isVechainBalanceFetching}
-                  >
-                    <IconRefresh size="16" />
-                  </UnstyledButton>
-                </Group>
-              ) : (
-                <Group justify="flex-end" align="center" gap="xs" px="xs">
-                  <Text size="sm" c="gray.6">
-                    Balance: 0
-                  </Text>
-                  <UnstyledButton
-                    style={{
-                      width: 16,
-                      height: 16,
-                      display: "flex",
-                      alignItems: "center",
-                    }}
-                  >
-                    <IconRefresh size="16" />
-                  </UnstyledButton>
-                </Group>
-              )}
-            </Card>
-
-            <Text size="xs" c="dimmed" ta="center">
-              {direction === "deposit"
-                ? "Deposit will transfer your VET tokens from VeChain to thorra. Processing time is about 5 minutes."
-                : "Withdrawal will transfer your VET from thorra to VeChain. Processing time may take between 30 minutes to 2 hours."}
-            </Text>
-          </Stack>
-        </Card>
-        <Button size="md" radius="md" fullWidth>
-          Connect VeChain Wallet
-        </Button>
-        <Button size="md" radius="md" fullWidth>
-          Connect Thorra Wallet
-        </Button>
-      </Stack>
-    </Container>
+        <p className={s.description}>
+          Deposit will transfer your VET tokens from VeChain to ReChain.
+          Processing time is about 5 minutes.
+        </p>
+      </Card>
+    </div>
   );
 }
