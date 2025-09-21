@@ -1,8 +1,22 @@
+.root {
+  padding-top: 80px;
+  background-image: radial-gradient(
+    48.07% 44.17% at 50% 50%,
+    #25496c 0%,
+    #241d40 62.98%,
+    #00071e 100%
+  );
+  background-position: center top;
+  background-repeat: no-repeat;
+}
+
 .nav {
   padding-top: rhythm(3);
   padding-bottom: rhythm(3);
   backdrop-filter: blur(15px);
-  position: sticky;
+  position: fixed;
+  left: 0;
+  right: 0;
   top: 0;
   z-index: 100;
 
@@ -28,25 +42,25 @@
   &__left {
     display: flex;
     align-items: center;
-    gap: rhythm(1.5);
+    gap: rhythm(2);
   }
 
   &__link {
     font-size: 16px;
     line-height: 1;
     cursor: pointer;
-    color: #fff;
     text-decoration: none;
     border-radius: 0.25rem;
     font-weight: 500;
     transition: all 0.2s ease;
     position: relative;
-    font-family: $font-2;
-    color: #fff;
+    font-family: $font-1;
+    color: #cee1f2;
 
     &:active,
     &.active {
       color: $primary-1;
+
       &::after {
         content: "";
         position: absolute;
@@ -63,6 +77,6 @@
   &__right {
     display: flex;
     align-items: center;
-    gap: rhythm(1.5);
+    gap: rhythm(2);
   }
 }

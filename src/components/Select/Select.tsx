@@ -45,6 +45,7 @@ const Select = ({
         if (typeof key === "string") onChange?.(key);
       }}
       className={clsx(s.select, className)}
+      aria-label="Select an option"
     >
       <AriaButton className={s.trigger}>
         {selected ? (

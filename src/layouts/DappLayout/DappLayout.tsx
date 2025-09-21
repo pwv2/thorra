@@ -14,7 +14,7 @@ export default function PageLayout() {
   };
 
   return (
-    <>
+    <div className={s.root}>
       <nav className={s.nav}>
         <div className={s.nav__container}>
           <div className={s.nav__left}>
@@ -60,6 +60,6 @@ export default function PageLayout() {
       </nav>
 
       <Outlet />
-    </>
+    </div>
   );
 }
