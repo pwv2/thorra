@@ -28,22 +28,34 @@ export default function PageLayout() {
               Swap
             </Link>
             <Link
-              className={clsx(s.nav__link, isActive("/lending") && s.active)}
-              to="/lending"
+              className={clsx(s.nav__link, isActive("/pools") && s.active)}
+              to="/pools"
             >
-              Lending
+              Pools
             </Link>
             <Link
-              className={clsx(s.nav__link, isActive("/stableco") && s.active)}
-              to="/stableco"
+              className={clsx(s.nav__link, isActive("/markets") && s.active)}
+              to="/markets"
             >
-              StableCoin
+              Markets
             </Link>
             <Link
-              className={clsx(s.nav__link, isActive("/earn") && s.active)}
-              to="/earn"
+              className={clsx(s.nav__link, isActive("/vvusd") && s.active)}
+              to="/vvusd"
             >
-              Earn
+              VVUSD
+            </Link>
+            <Link
+              className={clsx(s.nav__link, isActive("/dashboard") && s.active)}
+              to="/dashboard"
+            >
+              Dashboard
+            </Link>
+            <Link
+              className={clsx(s.nav__link, isActive("/points") && s.active)}
+              to="/points"
+            >
+              Points
             </Link>
           </div>
           <div className={s.nav__right}>

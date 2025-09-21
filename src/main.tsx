@@ -11,11 +11,14 @@ import ReactDOM from "react-dom/client";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import DappLayout from "./layouts/DappLayout";
 import BridgePage from "./pages/BridgePage";
-import EarnPage from "./pages/EarnPage/EarnPage";
+import DashboardPage from "./pages/DashboardPage";
 import LandingPage from "./pages/LandingPage";
-import LendingPage from "./pages/LendingPage/LendingPage";
+import MarketsPage from "./pages/MarketsPage";
 import NotMatchPage from "./pages/NotMatchPage";
+import PointsPage from "./pages/PointsPage";
+import PoolsPage from "./pages/PoolsPage";
 import SwapPage from "./pages/SwapPage";
+import VVUSDPage from "./pages/VVUSDPage";
 
 const queryClient = new QueryClient();
 
@@ -32,16 +35,28 @@ const router = createBrowserRouter([
         element: <SwapPage />,
       },
       {
+        path: "/pools",
+        element: <PoolsPage />,
+      },
+      {
+        path: "/markets",
+        element: <MarketsPage />,
+      },
+      {
+        path: "/vvusd",
+        element: <VVUSDPage />,
+      },
+      {
+        path: "/dashboard",
+        element: <DashboardPage />,
+      },
+      {
+        path: "/points",
+        element: <PointsPage />,
+      },
+      {
         path: "/bridge",
         element: <BridgePage />,
-      },
-      {
-        path: "/lending",
-        element: <LendingPage />,
-      },
-      {
-        path: "/earn",
-        element: <EarnPage />,
       },
     ],
   },
