@@ -6,7 +6,7 @@ interface ButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   disabled?: boolean;
-  variant?: "p1" | "p2";
+  variant?: "p1" | "p2" | "chip";
   outerClassName?: string;
 }
 
@@ -23,6 +23,7 @@ const Button = ({
       className={clsx(s.button, outerClassName, {
         [s.p1]: variant === "p1",
         [s.p2]: variant === "p2",
+        [s.chip]: variant === "chip",
       })}
       onClick={onClick}
       disabled={disabled}

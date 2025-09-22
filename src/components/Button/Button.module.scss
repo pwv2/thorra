@@ -70,3 +70,33 @@
   background-color: #ccc;
   cursor: not-allowed;
 }
+
+/* Chip variant: compact, outlined, square corners to match existing style */
+.button.chip {
+  height: rhythm(4);
+  padding: 0;
+  border: 1px solid rgba($primary-1, 0.6);
+  background: #44f8fe14; /* same subtle tint as boxes */
+}
+
+.button.chip .button__inner {
+  padding: 0 rhythm(2);
+  font-size: 12px;
+  letter-spacing: 0;
+  color: $primary-1;
+  background: transparent;
+  text-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button.chip:hover {
+  background-color: transparent;
+  border-color: $primary-1;
+}
+
+.button.chip:disabled {
+  border-color: rgba($primary-1, 0.25);
+  color: rgba($primary-1, 0.4);
+}
