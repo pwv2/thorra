@@ -104,7 +104,7 @@ export default function PoolsPage() {
 
       {/* Create Pool Modal */}
       <Modal
-        open={false}
+        open={createOpen || false}
         onClose={() => setCreateOpen(false)}
         title="Create New Pool"
       >
