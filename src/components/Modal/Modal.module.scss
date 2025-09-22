@@ -1,0 +1,49 @@
+@use "~/styles/_common" as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: rgba(68, 248, 254, 0.08);
+  border: 1px solid rgba(68, 248, 254, 0.08);
+  border-radius: 12px;
+  padding: rhythm(3);
+  width: min(560px, 92vw);
+  color: $primary-1;
+}
+
+.dark {
+  background: #0f0f10; // solid dark
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: rhythm(2);
+}
+
+.title {
+  font-family: $font-2;
+  font-size: 20px;
+}
+
+.closeBtn {
+  background: transparent;
+  border: none;
+  color: rgba($primary-1, 0.7);
+  cursor: pointer;
+}
+
+.body {
+  display: grid;
+  gap: rhythm(2);
+}

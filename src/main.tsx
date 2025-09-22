@@ -16,6 +16,7 @@ import LandingPage from "./pages/LandingPage";
 import MarketsPage from "./pages/MarketsPage";
 import NotMatchPage from "./pages/NotMatchPage";
 import PointsPage from "./pages/PointsPage";
+import PoolDetailPage from "./pages/PoolDetailPage";
 import PoolsPage from "./pages/PoolsPage";
 import SwapPage from "./pages/SwapPage";
 import VVUSDPage from "./pages/VVUSDPage";
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
       {
         path: "/pools",
         element: <PoolsPage />,
+      },
+      {
+        path: "/pools/:id",
+        element: <PoolDetailPage />,
       },
       {
         path: "/markets",

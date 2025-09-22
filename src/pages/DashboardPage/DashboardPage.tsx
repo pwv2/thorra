@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "~/components/Button";
 import { Card } from "~/components/Card";
 import { Stack } from "~/components/Stack";
+import { Table, tableClasses as t } from "~/components/Table";
 import { GradientTitle } from "~/components/Title";
 import s from "./DashboardPage.module.scss";
 
@@ -46,7 +47,7 @@ export default function DashboardPage() {
     collateralFactor: number; // 0..1
   };
 
-  const [lending, setLending] = useState<LendingAsset[]>([
+  const [lending] = useState<LendingAsset[]>([
     {
       id: "lend1",
       asset: "VET",
@@ -140,87 +141,85 @@ export default function DashboardPage() {
           <div className={s.sectionHeader}>
             <div className={s.sectionTitle}>Your Liquidity Positions</div>
           </div>
-          <div className={clsx(s.box, s.tableWrap)}>
-            <table className={s.table}>
-              <thead>
-                <tr>
-                  <th>Pool</th>
-                  <th className={s.cellRight}>Value</th>
-                  <th className={s.cellRight}>Share</th>
-                  <th className={s.cellRight}>Action</th>
+          <Table wrapClassName={s.box}>
+            <thead>
+              <tr>
+                <th>Pool</th>
+                <th className={t.cellRight}>Value</th>
+                <th className={t.cellRight}>Share</th>
+                <th className={t.cellRight}>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {lpPositions.map((p) => (
+                <tr key={p.id}>
+                  <td className={s.pair}>{p.pair}</td>
+                  <td className={t.cellRight}>
+                    ${p.valueUSD.toLocaleString()}
+                  </td>
+                  <td className={t.cellRight}>
+                    {(p.sharePct * 100).toFixed(2)}%
+                  </td>
+                  <td className={t.cellRight}>
+                    <Button variant="chip" onClick={() => navigate("/pools")}>
+                      Manage
+                    </Button>
+                  </td>
                 </tr>
-              </thead>
-              <tbody>
-                {lpPositions.map((p) => (
-                  <tr key={p.id}>
-                    <td className={s.pair}>{p.pair}</td>
-                    <td className={s.cellRight}>
-                      ${p.valueUSD.toLocaleString()}
-                    </td>
-                    <td className={s.cellRight}>
-                      {(p.sharePct * 100).toFixed(2)}%
-                    </td>
-                    <td className={s.cellRight}>
-                      <Button variant="chip" onClick={() => navigate("/pools")}>
-                        Manage
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+              ))}
+            </tbody>
+          </Table>
 
           {/* Lending overview */}
           <div className={s.sectionHeader}>
             <div className={s.sectionTitle}>Your Lending Positions</div>
             {/* Help removed to keep concise */}
           </div>
-          <div className={clsx(s.box, s.tableWrap)}>
-            {lending.length === 0 ? (
-              <div className={s.empty}>No lending positions yet.</div>
-            ) : (
-              <table className={s.table}>
-                <thead>
-                  <tr>
-                    <th>Asset</th>
-                    <th className={s.cellRight}>Supplied</th>
-                    <th className={s.cellRight}>Borrowed</th>
-                    <th className={s.cellRight}>APY (S/B)</th>
-                    <th className={s.cellRight}>Collateral</th>
-                    <th className={s.cellRight}>Action</th>
+          {lending.length === 0 ? (
+            <div className={clsx(s.box, s.empty)}>
+              No lending positions yet.
+            </div>
+          ) : (
+            <Table wrapClassName={s.box}>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th className={t.cellRight}>Supplied</th>
+                  <th className={t.cellRight}>Borrowed</th>
+                  <th className={t.cellRight}>APY (S/B)</th>
+                  <th className={t.cellRight}>Collateral</th>
+                  <th className={t.cellRight}>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {lending.map((a) => (
+                  <tr key={a.id}>
+                    <td className={s.asset}>{a.asset}</td>
+                    <td className={t.cellRight}>
+                      ${a.supplyUSD.toLocaleString()}
+                    </td>
+                    <td className={t.cellRight}>
+                      ${a.borrowUSD.toLocaleString()}
+                    </td>
+                    <td className={t.cellRight}>
+                      {a.supplyApy.toFixed(2)}% / {a.borrowApy.toFixed(2)}%
+                    </td>
+                    <td className={t.cellRight}>
+                      <span>{a.collateralEnabled ? "Yes" : "No"}</span>
+                    </td>
+                    <td className={t.cellRight}>
+                      <Button
+                        variant="chip"
+                        onClick={() => navigate("/markets")}
+                      >
+                        Manage
+                      </Button>
+                    </td>
                   </tr>
-                </thead>
-                <tbody>
-                  {lending.map((a) => (
-                    <tr key={a.id}>
-                      <td className={s.asset}>{a.asset}</td>
-                      <td className={s.cellRight}>
-                        ${a.supplyUSD.toLocaleString()}
-                      </td>
-                      <td className={s.cellRight}>
-                        ${a.borrowUSD.toLocaleString()}
-                      </td>
-                      <td className={s.cellRight}>
-                        {a.supplyApy.toFixed(2)}% / {a.borrowApy.toFixed(2)}%
-                      </td>
-                      <td className={s.cellRight}>
-                        <span>{a.collateralEnabled ? "Yes" : "No"}</span>
-                      </td>
-                      <td className={s.cellRight}>
-                        <Button
-                          variant="chip"
-                          onClick={() => navigate("/markets")}
-                        >
-                          Manage
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            )}
-          </div>
+                ))}
+              </tbody>
+            </Table>
+          )}
         </Stack>
       </Card>
     </div>

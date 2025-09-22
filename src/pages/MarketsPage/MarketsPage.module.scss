@@ -20,17 +20,16 @@
   padding: rhythm(2);
 }
 
-.controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.asset {
+  font-weight: 600;
 }
 
-.right {
-  margin-left: auto;
-  text-align: right;
+.btnSm {
+  padding: 0 rhythm(1);
+  height: rhythm(5);
 }
 
+// Overview layout (kept for the top summary section)
 .header {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -39,22 +38,8 @@
   text-transform: uppercase;
 }
 
-.list {
-  display: grid;
-  gap: rhythm(1);
-}
-
 .row {
   display: grid;
   align-items: center;
   grid-template-columns: 2fr 1fr 1fr 1fr;
-}
-
-.asset {
-  font-weight: 600;
-}
-
-.btnSm {
-  padding: 0 rhythm(1);
-  height: rhythm(5);
 }

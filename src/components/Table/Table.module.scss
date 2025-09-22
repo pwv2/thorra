@@ -1,0 +1,32 @@
+@use "~/styles/_common" as *;
+
+.tableWrap {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+
+  thead th {
+    text-align: left;
+    font-size: 12px;
+    line-height: 16px;
+    text-transform: uppercase;
+    color: rgba($primary-1, 0.7);
+    padding: rhythm(2);
+    background: rgba($primary-1, 0.04);
+  }
+
+  tbody td {
+    font-size: 14px;
+    line-height: 16px;
+    padding: rhythm(2);
+    border-top: 1px solid rgba($primary-1, 0.1);
+  }
+}
+
+.cellRight {
+  text-align: right !important;
+}

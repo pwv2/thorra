@@ -1,0 +1,57 @@
+@use "~/styles/_common" as *;
+
+.page {
+  padding: rhythm(10) rhythm(4);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: rhythm(5);
+}
+
+.titleRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: rhythm(3);
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: rhythm(2);
+}
+
+.box {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(2);
+}
+
+.kpi {
+  display: grid;
+  gap: 4px;
+
+  &__label {
+    color: rgba($primary-1, 0.7);
+    text-transform: uppercase;
+    font-size: 12px;
+  }
+
+  &__value {
+    font-family: $font-2;
+  }
+}
+
+.sectionTitle {
+  margin-top: rhythm(3);
+  margin-bottom: rhythm(1);
+  font-family: $font-2;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: rhythm(2);
+}
