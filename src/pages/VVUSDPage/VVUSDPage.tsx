@@ -4,6 +4,7 @@ import { Button } from "~/components/Button";
 import { Card } from "~/components/Card";
 import { Input } from "~/components/Input";
 import { Stack } from "~/components/Stack";
+import { Tabs } from "~/components/Tabs";
 import { GradientTitle } from "~/components/Title";
 import s from "./VVUSDPage.module.scss";
 
@@ -29,20 +30,15 @@ export default function VVUSDPage() {
       <Card className={s.card}>
         <GradientTitle className={s.title}>VVUSD</GradientTitle>
         <Stack>
-          <div className={s.tabs}>
-            <button
-              className={clsx(s.tab, tab === "borrow" && s.tabActive)}
-              onClick={() => setTab("borrow")}
-            >
-              Borrow
-            </button>
-            <button
-              className={clsx(s.tab, tab === "repay" && s.tabActive)}
-              onClick={() => setTab("repay")}
-            >
-              Repay
-            </button>
-          </div>
+          <Tabs
+            items={[
+              { key: "borrow", label: "Borrow" },
+              { key: "repay", label: "Repay" },
+            ]}
+            activeKey={tab}
+            onChange={(key) => setTab(key as "borrow" | "repay")}
+            ariaLabel="VVUSD tabs"
+          />
 
           <label className={clsx(s.box, s.amount)}>
             <strong className={s.amount__title}>Amount</strong>

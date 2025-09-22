@@ -20,33 +20,7 @@
   padding: rhythm(2);
 }
 
-// tabs – match Points page style
-.tabs {
-  display: flex;
-  width: 100%;
-  background: #44f8fe14;
-  border: 1px solid #44f8fe14;
-  padding: rhythm(1);
-}
-
-.tab {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: rgba($primary-1, 0.8);
-  padding: rhythm(1.5) rhythm(3);
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 14px;
-  flex: 1 1 0;
-  text-align: center;
-}
-
-.tabActive {
-  background: rgba($primary-1, 0.08);
-  color: $primary-1;
-  box-shadow: inset 0 0 0 1px rgba($primary-1, 0.25);
-}
+// tabs moved to shared Tabs component styles
 
 .amount {
   display: block;

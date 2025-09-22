@@ -1,1 +1,60 @@
-/* MarketsPage styles */
+@use "~/styles/_common" as *;
+
+.page {
+  padding: rhythm(10) rhythm(4);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: rhythm(5);
+}
+
+.title {
+  margin-bottom: rhythm(3);
+}
+
+.box {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(2);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.right {
+  margin-left: auto;
+  text-align: right;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  color: rgba($primary-1, 0.7);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.list {
+  display: grid;
+  gap: rhythm(1);
+}
+
+.row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+}
+
+.asset {
+  font-weight: 600;
+}
+
+.btnSm {
+  padding: 0 rhythm(1);
+  height: rhythm(5);
+}

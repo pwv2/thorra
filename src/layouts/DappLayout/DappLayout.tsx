@@ -57,9 +57,6 @@ export default function PageLayout() {
             >
               Points
             </Link>
-          </div>
-          <div className={s.nav__right}>
-            <div className={s.nav__link}>Docs</div>
             <Link
               className={clsx(s.nav__link, isActive("/bridge") && s.active)}
               to="/bridge"

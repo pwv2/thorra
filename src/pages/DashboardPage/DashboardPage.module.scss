@@ -1,1 +1,66 @@
-/* DashboardPage styles */
+@use "~/styles/_common" as *;
+
+.page {
+  padding: rhythm(10) rhythm(4);
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.card {
+  padding: rhythm(5);
+}
+
+.title {
+  margin-bottom: rhythm(3);
+}
+
+.box {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(2);
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: rhythm(2);
+}
+
+.kpi {
+  &__label {
+    font-size: 12px;
+    color: rgba($primary-1, 0.7);
+    text-transform: uppercase;
+  }
+  &__value {
+    font-size: 24px;
+    font-weight: 600;
+    color: $primary-1;
+  }
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: rhythm(2);
+
+  &__col {
+    display: flex;
+    flex-direction: column;
+    gap: rhythm(1);
+  }
+
+  &__title {
+    font-family: $font-2;
+    font-weight: 600;
+  }
+
+  &__desc {
+    color: rgba($primary-1, 0.7);
+    font-size: 12px;
+  }
+}
+
+.btnSm {
+  height: rhythm(5);
+}

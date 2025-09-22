@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Card } from "~/components/Card";
+import { Tabs } from "~/components/Tabs";
 import { GradientTitle } from "~/components/Title";
 import s from "./PointsPage.module.scss";
 
@@ -166,32 +167,16 @@ export default function PointsPage() {
       <Card className={s.card}>
         <GradientTitle className={s.title}>Points</GradientTitle>
 
-        <div className={s.tabs} role="tablist" aria-label="Points tabs">
-          <button
-            className={`${s.tab} ${activeTab === "total" ? s.tabActive : ""}`}
-            role="tab"
-            aria-selected={activeTab === "total"}
-            onClick={() => setActiveTab("total")}
-          >
-            Total Points
-          </button>
-          <button
-            className={`${s.tab} ${activeTab === "monthly" ? s.tabActive : ""}`}
-            role="tab"
-            aria-selected={activeTab === "monthly"}
-            onClick={() => setActiveTab("monthly")}
-          >
-            Monthly Points
-          </button>
-          <button
-            className={`${s.tab} ${activeTab === "mine" ? s.tabActive : ""}`}
-            role="tab"
-            aria-selected={activeTab === "mine"}
-            onClick={() => setActiveTab("mine")}
-          >
-            My Points
-          </button>
-        </div>
+        <Tabs
+          items={[
+            { key: "total", label: "Total Points" },
+            { key: "monthly", label: "Monthly Points" },
+            { key: "mine", label: "My Points" },
+          ]}
+          activeKey={activeTab}
+          onChange={(key) => setActiveTab(key as typeof activeTab)}
+          ariaLabel="Points tabs"
+        />
 
         <div className={s.meta} aria-live="polite">
           <div className={s.metaItem}>Date updated: {updatedLabel}</div>
