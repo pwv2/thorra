@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Button } from "~/components/Button";
 import IconDiscord from "../../assets/discord.svg?react";
 import IconJoin from "../../assets/join.svg?react";
+import IconLogoBadge from "../../assets/logo-badge.svg?react";
 import IconLogo from "../../assets/logo.svg?react";
 import IconArrowDown from "../../assets/triangle-down.svg?react";
 import IconTwitter from "../../assets/twitter.svg?react";
@@ -48,7 +49,9 @@ export default function LandingPage() {
         </div>
       </nav>
 
-      <header className={s.hero}></header>
+      <header className={s.hero}>
+        <img src="/circle.png" alt="" className={s.hero__img} />
+      </header>
 
       <section className={s.features}>
         <div className={clsx(s.container, s.features__container)}>
@@ -130,12 +133,23 @@ export default function LandingPage() {
 
       <section className={s.ecosystem}>
         <div className={s.container}>
+          <IconLogoBadge className={s.ecosystem__logo} />
           <div className={s.ecosystem__title}>
             Thorra Hub
             <br /> Ecosystem <br />
             Grant
           </div>
-          <img src="/ecosystem.png" alt="" className={s.ecosystem__img} />
+          <div className={s.ecosystem__video}>
+            <video src="/globe.webm" autoPlay loop muted playsInline />
+          </div>
+          <div className={s.ecosystem__button}>
+            <span>
+              Build
+              <br />
+              Now
+            </span>
+            <img src="/circle.png" alt="build now" />
+          </div>
         </div>
       </section>
 
