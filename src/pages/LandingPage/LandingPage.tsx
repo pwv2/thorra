@@ -140,7 +140,14 @@ export default function LandingPage() {
             Grant
           </div>
           <div className={s.ecosystem__video}>
-            <video src="/globe.webm" autoPlay loop muted playsInline />
+            <video
+              src="/globe.webm"
+              poster="/globe-poster.png"
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
           </div>
           <div className={s.ecosystem__button}>
             <span>
