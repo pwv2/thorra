@@ -3,7 +3,6 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { Address } from "viem";
 import { useAccount, usePublicClient } from "wagmi";
-import { useNavigate } from "react-router-dom";
 import { Button } from "~/components/Button";
 import { Card } from "~/components/Card";
 import { Modal } from "~/components/Modal";
@@ -16,12 +15,22 @@ import { useTokenInfo } from "~/lib/dex/hooks";
 import { formatAmountAdaptive2 } from "~/lib/dex/units";
 import { tokenKeyFromAddress } from "~/lib/dex/tokenMap";
 import { LiquidityManager } from "~/features/dex/LiquidityManager";
+import { LendingManager } from "~/features/lending/LendingManager";
+import {
+  type LendingMarketView,
+  type UserMarketPosition,
+  useLendingMarkets,
+  useUserLendingOverview,
+} from "~/lib/lending/hooks";
+import { formatUsd18, usdMantissa18FromUnderlying } from "~/lib/lending/math";
+import { buildTokenUsdPriceMap, getTokenUsdPrice } from "~/lib/lending/prices";
 import s from "./DashboardPage.module.scss";
 
 export default function DashboardPage() {
   const publicClient = usePublicClient();
   const { address, isConnected } = useAccount();
   const [managePair, setManagePair] = useState<Address | null>(null);
+  const [manageCToken, setManageCToken] = useState<Address | null>(null);
 
   type PairPosition = {
     pair: Address;
@@ -44,6 +53,19 @@ export default function DashboardPage() {
     }),
     [tokenEth, tokenUsdc, tokenDai]
   );
+
+  const marketsQuery = useLendingMarkets();
+  const markets = marketsQuery.data ?? [];
+  const prices = useMemo(
+    () => buildTokenUsdPriceMap(markets, { weth: DEX.weth }),
+    [markets]
+  );
+
+  const usd18FromTokenAmount = (token: Address, amount: bigint) => {
+    const price = getTokenUsdPrice(prices, token);
+    if (!price || price <= 0n) return null;
+    return usdMantissa18FromUnderlying(amount, price);
+  };
 
   const positionsQuery = useQuery<PairPosition[]>({
     queryKey: ["lpPositions", address ?? "0x0"],
@@ -132,82 +154,64 @@ export default function DashboardPage() {
         p.totalSupply > 0n ? (p.reserve0 * p.userLp) / p.totalSupply : 0n;
       const pooled1 =
         p.totalSupply > 0n ? (p.reserve1 * p.userLp) / p.totalSupply : 0n;
+      const v0 = usd18FromTokenAmount(p.token0, pooled0);
+      const v1 = usd18FromTokenAmount(p.token1, pooled1);
+      const valueUsd18 = v0 == null || v1 == null ? null : v0 + v1;
       return {
         id: p.pair,
         pair: `${k0} / ${k1}`,
         sharePct: share,
+        valueUsd18,
+        valueText: valueUsd18 == null ? "--" : formatUsd18(valueUsd18, 2),
         reservesText: `${formatAmountAdaptive2(pooled0, getDecimals(p.token0))} ${k0} • ${formatAmountAdaptive2(pooled1, getDecimals(p.token1))} ${k1}`,
         pairAddress: p.pair,
         token0: p.token0,
         token1: p.token1,
       };
     });
-  }, [positionsQuery.data, tokenEth, tokenUsdc, tokenDai]);
+  }, [positionsQuery.data, tokenEth, tokenUsdc, tokenDai, prices]);
 
-  // Mock data: Lending
-  type LendingAsset = {
-    id: string;
-    asset: string;
-    supplyUSD: number;
-    borrowUSD: number;
-    supplyApy: number;
-    borrowApy: number;
-    collateralEnabled: boolean;
-    collateralFactor: number; // 0..1
-  };
+  const lendingOverview = useUserLendingOverview(marketsQuery.data);
 
-  const [lending] = useState<LendingAsset[]>([
-    {
-      id: "lend1",
-      asset: "VET",
-      supplyUSD: 9000,
-      borrowUSD: 0,
-      supplyApy: 3.42,
-      borrowApy: 5.11,
-      collateralEnabled: true,
-      collateralFactor: 0.8,
-    },
-    {
-      id: "lend2",
-      asset: "VVUSD",
-      supplyUSD: 4000,
-      borrowUSD: 1200,
-      supplyApy: 2.15,
-      borrowApy: 4.01,
-      collateralEnabled: true,
-      collateralFactor: 0.9,
-    },
-  ]);
+  const selectedMarket = useMemo(() => {
+    if (!manageCToken) return null;
+    return markets.find((m) => m.cToken === manageCToken) ?? null;
+  }, [manageCToken, markets]);
+
+  const selectedPosition = useMemo(() => {
+    if (!manageCToken) return null;
+    return (
+      lendingOverview.data?.positions.find((p) => p.cToken === manageCToken) ??
+      null
+    );
+  }, [manageCToken, lendingOverview.data?.positions]);
 
   // Aggregates
-  const totalLp = useMemo(
-    () => 0,
+  const totalLpUsd18 = useMemo(
+    () => lpPositions.reduce((s, p) => s + (p.valueUsd18 ?? 0n), 0n),
     [lpPositions]
   );
-  const supplied = useMemo(
-    () => lending.reduce((s, a) => s + a.supplyUSD, 0),
-    [lending]
-  );
-  const borrowed = useMemo(
-    () => lending.reduce((s, a) => s + a.borrowUSD, 0),
-    [lending]
-  );
-  const netWorth = useMemo(
-    () => totalLp + supplied - borrowed,
-    [totalLp, supplied, borrowed]
-  );
+  const suppliedUsd18 = lendingOverview.data?.suppliedUsd18 ?? 0n;
+  const borrowedUsd18 = lendingOverview.data?.borrowedUsd18 ?? 0n;
+  const netWorthUsd18 = totalLpUsd18 + suppliedUsd18 - borrowedUsd18;
+  const healthFactor = lendingOverview.data?.healthFactor ?? Infinity;
 
-  // Health factor = (sum(collateral * factor)) / (sum(borrowed))
-  const healthFactor = useMemo(() => {
-    const totalCollateral = lending
-      .filter((a) => a.collateralEnabled)
-      .reduce((s, a) => s + a.supplyUSD * a.collateralFactor, 0);
-    const totalBorrowed = borrowed;
-    if (totalBorrowed <= 0) return Infinity;
-    return totalCollateral / totalBorrowed;
-  }, [lending, borrowed]);
-
-  const navigate = useNavigate();
+  const lendingRows = useMemo(() => {
+    const positions = lendingOverview.data?.positions ?? [];
+    return positions
+      .map((position) => {
+        const market = markets.find((m) => m.cToken === position.cToken);
+        return market ? { market, position } : null;
+      })
+      .filter(
+        (x): x is { market: LendingMarketView; position: UserMarketPosition } =>
+          x !== null
+      )
+      .filter(
+        ({ position }) =>
+          position.suppliedUsd18 > 0n || position.borrowedUsd18 > 0n
+      );
+  }, [lendingOverview.data?.positions, markets]);
 
   return (
     <div className={s.page}>
@@ -217,15 +221,21 @@ export default function DashboardPage() {
           <div className={clsx(s.box, s.kpis)}>
             <div className={s.kpi}>
               <div className={s.kpi__label}>Net Worth</div>
-              <div className={s.kpi__value}>${netWorth.toLocaleString()}</div>
+              <div className={s.kpi__value}>
+                {lendingOverview.data ? formatUsd18(netWorthUsd18, 0) : "--"}
+              </div>
             </div>
             <div className={s.kpi}>
               <div className={s.kpi__label}>Supplied</div>
-              <div className={s.kpi__value}>${supplied.toLocaleString()}</div>
+              <div className={s.kpi__value}>
+                {lendingOverview.data ? formatUsd18(suppliedUsd18, 0) : "--"}
+              </div>
             </div>
             <div className={s.kpi}>
               <div className={s.kpi__label}>Borrowed</div>
-              <div className={s.kpi__value}>${borrowed.toLocaleString()}</div>
+              <div className={s.kpi__value}>
+                {lendingOverview.data ? formatUsd18(borrowedUsd18, 0) : "--"}
+              </div>
             </div>
             <div className={s.kpi}>
               <div className={s.kpi__label}>Health Factor</div>
@@ -283,7 +293,7 @@ export default function DashboardPage() {
                 lpPositions.map((p) => (
                   <tr key={p.id}>
                     <td className={s.pair}>{p.pair}</td>
-                    <td className={t.cellRight}>--</td>
+                    <td className={t.cellRight}>{p.valueText}</td>
                     <td className={t.cellRight}>
                       {p.sharePct == null ? "--" : `${p.sharePct.toFixed(2)}%`}
                     </td>
@@ -307,7 +317,13 @@ export default function DashboardPage() {
             <div className={s.sectionTitle}>Your Lending Positions</div>
             {/* Help removed to keep concise */}
           </div>
-          {lending.length === 0 ? (
+          {!isConnected ? (
+            <div className={clsx(s.box, s.empty)}>
+              Connect wallet to view your lending positions.
+            </div>
+          ) : marketsQuery.isLoading || lendingOverview.isLoading ? (
+            <div className={clsx(s.box, s.empty)}>Loading…</div>
+          ) : lendingRows.length === 0 ? (
             <div className={clsx(s.box, s.empty)}>
               No lending positions yet.
             </div>
@@ -318,31 +334,32 @@ export default function DashboardPage() {
                   <th>Asset</th>
                   <th className={t.cellRight}>Supplied</th>
                   <th className={t.cellRight}>Borrowed</th>
-                  <th className={t.cellRight}>APY (S/B)</th>
+                  <th className={t.cellRight}>APR (S/B)</th>
                   <th className={t.cellRight}>Collateral</th>
                   <th className={t.cellRight}>Action</th>
                 </tr>
               </thead>
               <tbody>
-                {lending.map((a) => (
-                  <tr key={a.id}>
-                    <td className={s.asset}>{a.asset}</td>
+                {lendingRows.map(({ position, market }) => (
+                  <tr key={position.cToken}>
+                    <td className={s.asset}>{market.underlying.symbol}</td>
                     <td className={t.cellRight}>
-                      ${a.supplyUSD.toLocaleString()}
+                      {formatUsd18(position.suppliedUsd18)}
                     </td>
                     <td className={t.cellRight}>
-                      ${a.borrowUSD.toLocaleString()}
+                      {formatUsd18(position.borrowedUsd18)}
                     </td>
                     <td className={t.cellRight}>
-                      {a.supplyApy.toFixed(2)}% / {a.borrowApy.toFixed(2)}%
+                      {(market.supplyApr * 100).toFixed(2)}% /{" "}
+                      {(market.borrowApr * 100).toFixed(2)}%
                     </td>
                     <td className={t.cellRight}>
-                      <span>{a.collateralEnabled ? "Yes" : "No"}</span>
+                      <span>{position.collateralEnabled ? "Yes" : "No"}</span>
                     </td>
                     <td className={t.cellRight}>
                       <Button
                         variant="chip"
-                        onClick={() => navigate("/markets")}
+                        onClick={() => setManageCToken(position.cToken)}
                       >
                         Manage
                       </Button>
@@ -380,6 +397,29 @@ export default function DashboardPage() {
             />
           );
         })()}
+      </Modal>
+
+      <Modal
+        open={!!manageCToken}
+        onClose={() => setManageCToken(null)}
+        title={
+          selectedMarket
+            ? `${selectedMarket.underlying.symbol} — Manage`
+            : "Manage"
+        }
+        variant="dark"
+      >
+        {selectedMarket ? (
+          <LendingManager
+            market={selectedMarket}
+            position={selectedPosition}
+            onCancel={() => setManageCToken(null)}
+            onDone={() => {
+              lendingOverview.refetch();
+              setManageCToken(null);
+            }}
+          />
+        ) : null}
       </Modal>
     </div>
   );

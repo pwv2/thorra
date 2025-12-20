@@ -110,6 +110,12 @@ export default function SwapPage() {
     return `1 ${fromInfo.symbol} ≈ ${ratio.toFixed(6)} ${toInfo.symbol}`;
   }, [amountIn, quotedOut, fromInfo, toInfo]);
 
+  const minReceive = useMemo(() => {
+    if (!quotedOut || !toInfo) return "—";
+    const minOut = applySlippage(quotedOut, slippage);
+    return `${formatAmount(minOut, toInfo.decimals, 6)} ${toInfo.symbol}`;
+  }, [quotedOut, toInfo, slippage]);
+
   const route = useMemo(() => [fromToken, toToken], [fromToken, toToken]);
 
   const [pendingStage, setPendingStage] = useState<PendingStage | null>(null);
@@ -345,6 +351,10 @@ export default function SwapPage() {
           <div className={s.meta__row}>
             <span className={s.meta__label}>Price</span>
             <span className={s.meta__value}>{price}</span>
+          </div>
+          <div className={s.meta__row}>
+            <span className={s.meta__label}>Min receive</span>
+            <span className={s.meta__value}>{minReceive}</span>
           </div>
           <div className={s.meta__row}>
             <span className={s.meta__label}>Route</span>

@@ -15,6 +15,9 @@ import { uniswapV2FactoryAbi, uniswapV2PairAbi } from "~/lib/dex/abis";
 import { useTokenInfo } from "~/lib/dex/hooks";
 import { formatAmount } from "~/lib/dex/units";
 import { tokenKeyFromAddress } from "~/lib/dex/tokenMap";
+import { useLendingMarkets } from "~/lib/lending/hooks";
+import { formatUsd18, usdMantissa18FromUnderlying } from "~/lib/lending/math";
+import { buildTokenUsdPriceMap, getTokenUsdPrice } from "~/lib/lending/prices";
 import { LiquidityManager } from "~/features/dex/LiquidityManager";
 import s from "./PoolsPage.module.scss";
 
@@ -57,6 +60,12 @@ export default function PoolsPage() {
       DAI: tokenDai,
     }),
     [tokenEth, tokenUsdc, tokenDai]
+  );
+
+  const lendingMarkets = useLendingMarkets();
+  const prices = useMemo(
+    () => buildTokenUsdPriceMap(lendingMarkets.data ?? [], { weth: DEX.weth }),
+    [lendingMarkets.data]
   );
 
   const pools = useQuery<PoolRow[]>({
@@ -166,6 +175,12 @@ export default function PoolsPage() {
   const formatReserve = (token: Address, amount: bigint) =>
     formatAmount(amount, getDecimals(token), 6);
 
+  const usd18FromTokenAmount = (token: Address, amount: bigint) => {
+    const price = getTokenUsdPrice(prices, token);
+    if (!price || price <= 0n) return null;
+    return usdMantissa18FromUnderlying(amount, price);
+  };
+
   return (
     <div className={s.page}>
       <Card className={s.card}>
@@ -205,10 +220,23 @@ export default function PoolsPage() {
                 filtered.map((p) => {
                   const k0 = tokenKeyFromAddress(p.token0) ?? "Token0";
                   const k1 = tokenKeyFromAddress(p.token1) ?? "Token1";
+                  const v0 =
+                    p.pair === ZERO_ADDRESS
+                      ? null
+                      : usd18FromTokenAmount(p.token0, p.reserve0);
+                  const v1 =
+                    p.pair === ZERO_ADDRESS
+                      ? null
+                      : usd18FromTokenAmount(p.token1, p.reserve1);
+                  const tvlUsd18 = v0 == null || v1 == null ? null : v0 + v1;
                   return (
                     <tr key={`${p.token0}-${p.token1}`}>
                       <td className={s.pair}>{`${k0} / ${k1}`}</td>
-                      <td>--</td>
+                      <td>
+                        {tvlUsd18 == null
+                          ? "--"
+                          : formatUsd18(tvlUsd18, 2)}
+                      </td>
                       <td>
                         {p.pair === ZERO_ADDRESS ? (
                           <span style={{ opacity: 0.7 }}>--</span>

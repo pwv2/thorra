@@ -18,6 +18,12 @@ export default function LandingPage() {
             <IconLogo />
           </Link>
           <div className={s.nav__links}>
+            <a
+              href="http://localhost:3000/swap"
+              className={clsx(s.nav__link, s.nav__hub)}
+            >
+              Thorra Hub
+            </a>
             <a href="" className={s.nav__link}>
               Community
             </a>

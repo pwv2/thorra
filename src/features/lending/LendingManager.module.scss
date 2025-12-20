@@ -1,0 +1,149 @@
+@use "~/styles/_common" as *;
+
+.root {
+  display: grid;
+  gap: rhythm(2);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(2);
+}
+
+.tokenBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: rhythm(1);
+  font-weight: 700;
+  font-family: $font-2;
+  text-transform: uppercase;
+}
+
+.tokenIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.chips {
+  display: inline-flex;
+  gap: rhythm(0.5);
+}
+
+.chip {
+  border: 1px solid rgba(#44f8fe, 0.35);
+  background: rgba(#44f8fe, 0.05);
+  color: $primary-1;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 15px;
+  padding: 1px 6px 0;
+}
+
+.chipActive {
+  background: rgba(#44f8fe, 0.18);
+  border-color: #44f8fe;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: rhythm(1);
+}
+
+.stat {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(1.5) rhythm(2);
+}
+
+.statLabel {
+  font-size: 12px;
+  color: rgba($primary-1, 0.7);
+  text-transform: uppercase;
+}
+
+.statValue {
+  margin-top: rhythm(0.5);
+  font-size: 12px;
+  color: rgba($primary-1, 0.9);
+}
+
+.tokenBox {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(2);
+  display: grid;
+  gap: rhythm(1.5);
+}
+
+.tokenHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(2);
+}
+
+.balanceRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: rhythm(1.5);
+  font-size: 12px;
+  color: rgba($primary-1, 0.65);
+}
+
+.balanceLines {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+}
+
+.balanceSecondary {
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.linkBtn {
+  background: transparent;
+  border: none;
+  color: $primary-1;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+}
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(1.5);
+}
+
+.amountInput {
+  font-size: 28px;
+  line-height: 32px;
+  height: 32px;
+  color: $primary-1;
+}
+
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: rhythm(1);
+}
+
+.btnPrimary {
+  min-width: 180px;
+}
+
+.error {
+  color: #ffb4b4;
+  font-size: 12px;
+  margin-top: rhythm(1);
+}

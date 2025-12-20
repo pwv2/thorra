@@ -32,7 +32,7 @@
 // Overview layout (kept for the top summary section)
 .header {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   color: rgba($primary-1, 0.7);
   font-size: 12px;
   text-transform: uppercase;
@@ -41,5 +41,5 @@
 .row {
   display: grid;
   align-items: center;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
