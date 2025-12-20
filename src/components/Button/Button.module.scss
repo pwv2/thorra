@@ -15,6 +15,10 @@
     text-shadow: 2px 2px 4px #17183d7e;
     font-weight: 600;
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: rhythm(1);
 
     &::after {
       content: "";
@@ -59,6 +63,21 @@
       #a998fe 0%,
       rgba(100, 37, 246, 0.05) 100%
     );
+  }
+}
+
+.spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 2px solid rgba($primary-1, 0.3);
+  border-top-color: $primary-1;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 

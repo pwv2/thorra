@@ -1,0 +1,202 @@
+@use "~/styles/_common" as *;
+
+.root {
+  display: grid;
+  gap: rhythm(2);
+}
+
+.tokenBox {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(2);
+  display: grid;
+  gap: rhythm(1.5);
+}
+
+.tokenHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(2);
+}
+
+.tokenBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: rhythm(1);
+  font-weight: 700;
+  font-family: $font-2;
+  text-transform: uppercase;
+}
+
+.tokenIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.balanceRow {
+  display: inline-flex;
+  align-items: center;
+  gap: rhythm(1);
+  font-size: 12px;
+  color: rgba($primary-1, 0.65);
+}
+
+.linkBtn {
+  background: transparent;
+  border: none;
+  color: $primary-1;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+}
+
+.amountRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(1.5);
+}
+
+.amountInput {
+  font-size: 28px;
+  line-height: 32px;
+  height: 32px;
+  color: $primary-1;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(2);
+  font-size: 12px;
+  color: rgba($primary-1, 0.65);
+}
+
+.chips {
+  display: inline-flex;
+  gap: rhythm(0.5);
+}
+
+.chip {
+  border: 1px solid rgba(#44f8fe, 0.35);
+  background: rgba(#44f8fe, 0.05);
+  color: $primary-1;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 10px;
+  line-height: 15px;
+  padding: 1px 6px 0;
+}
+
+.chipActive {
+  background: rgba(#44f8fe, 0.18);
+  border-color: #44f8fe;
+}
+
+.actions {
+  display: grid;
+  gap: rhythm(1);
+}
+
+.btnFull {
+  width: 100%;
+}
+
+.footer {
+  display: grid;
+  gap: rhythm(1.5);
+}
+
+.infoBox {
+  background: #44f8fe14;
+  border: 1px solid #44f8fe14;
+  padding: rhythm(1.5) rhythm(2);
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: rhythm(2);
+  font-size: 12px;
+  color: rgba($primary-1, 0.75);
+}
+
+.infoHint {
+  margin-top: rhythm(1);
+  font-size: 12px;
+  color: rgba($primary-1, 0.6);
+}
+
+.actionRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: rhythm(1);
+}
+
+.btnPrimary {
+  min-width: 180px;
+}
+
+.sliderRow {
+  display: grid;
+  gap: rhythm(1);
+  margin-top: rhythm(1);
+}
+
+.slider {
+  width: 100%;
+}
+
+.slider {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(#44f8fe, 0.25);
+  outline: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #44f8fe;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #44f8fe;
+  border: 2px solid rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.slider:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sliderMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: rhythm(1);
+  font-size: 12px;
+  color: rgba($primary-1, 0.75);
+}
+
+.error {
+  color: #ffb4b4;
+  font-size: 12px;
+  margin-top: rhythm(1);
+}

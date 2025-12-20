@@ -7,6 +7,7 @@ interface InputProps {
   placeholder?: string;
   type?: string;
   disabled?: boolean;
+  readOnly?: boolean;
   unstyle?: boolean;
   className?: string;
 }
@@ -17,6 +18,7 @@ const Input = ({
   placeholder,
   type = "text",
   disabled,
+  readOnly,
   unstyle = false,
   className,
 }: InputProps) => {
@@ -28,6 +30,7 @@ const Input = ({
       placeholder={placeholder}
       type={type}
       disabled={disabled}
+      readOnly={readOnly}
     />
   );
 };

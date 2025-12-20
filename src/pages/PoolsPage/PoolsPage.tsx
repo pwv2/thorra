@@ -1,36 +1,170 @@
 import clsx from "clsx";
 import { useMemo, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import type { Address } from "viem";
+import { useAccount, usePublicClient } from "wagmi";
 import { Button } from "~/components/Button";
 import { Card } from "~/components/Card";
 import { Input } from "~/components/Input";
 import { Modal } from "~/components/Modal";
 import { Stack } from "~/components/Stack";
 import { Table } from "~/components/Table";
-import { Tabs } from "~/components/Tabs";
 import { GradientTitle } from "~/components/Title";
-import { mockPools } from "./pools.mock";
+import { DEX, TOKENS } from "~/config/dex";
+import { uniswapV2FactoryAbi, uniswapV2PairAbi } from "~/lib/dex/abis";
+import { useTokenInfo } from "~/lib/dex/hooks";
+import { formatAmount } from "~/lib/dex/units";
+import { tokenKeyFromAddress } from "~/lib/dex/tokenMap";
+import { LiquidityManager } from "~/features/dex/LiquidityManager";
 import s from "./PoolsPage.module.scss";
 
-type Tab = "deposit" | "withdraw";
+type PoolRow = {
+  pair: Address;
+  token0: Address;
+  token1: Address;
+  reserve0: bigint;
+  reserve1: bigint;
+  totalSupply: bigint;
+  userLp: bigint;
+};
+
+const ZERO_ADDRESS = "0x0000000000000000000000000000000000000000" as Address;
+
+const TARGET_PAIRS = [
+  { a: TOKENS.ETH, b: TOKENS.USDC },
+  { a: TOKENS.ETH, b: TOKENS.DAI },
+  { a: TOKENS.USDC, b: TOKENS.DAI },
+] as const;
 
 export default function PoolsPage() {
   const [query, setQuery] = useState("");
-  const [actionPool, setActionPool] = useState<string | null>(null);
-  const [amountA, setAmountA] = useState<string>("");
-  const [amountB, setAmountB] = useState<string>("");
-  const [activeTab, setActiveTab] = useState<Tab>("deposit");
-  const [createOpen, setCreateOpen] = useState(false);
-  const [newPairA, setNewPairA] = useState("");
-  const [newPairB, setNewPairB] = useState("");
-  const navigate = useNavigate();
+  const [selectedTokens, setSelectedTokens] = useState<{
+    token0: Address;
+    token1: Address;
+    pair: Address;
+  } | null>(null);
+
+  const publicClient = usePublicClient();
+  const { address } = useAccount();
+
+  const tokenEth = useTokenInfo(TOKENS.ETH).data;
+  const tokenUsdc = useTokenInfo(TOKENS.USDC).data;
+  const tokenDai = useTokenInfo(TOKENS.DAI).data;
+  const tokenInfoByKey = useMemo(
+    () => ({
+      ETH: tokenEth,
+      USDC: tokenUsdc,
+      DAI: tokenDai,
+    }),
+    [tokenEth, tokenUsdc, tokenDai]
+  );
+
+  const pools = useQuery<PoolRow[]>({
+    queryKey: ["pools", address ?? "0x0"],
+    enabled: !!publicClient,
+    queryFn: async () => {
+      if (!publicClient) throw new Error("Missing client");
+      const rows = await Promise.all(
+        TARGET_PAIRS.map(async ({ a, b }) => {
+          const tokenA = a.isNative ? DEX.weth : a.address;
+          const tokenB = b.isNative ? DEX.weth : b.address;
+          if (!tokenA || !tokenB) throw new Error("Missing token address");
+
+          const pair = await publicClient.readContract({
+            address: DEX.factory,
+            abi: uniswapV2FactoryAbi,
+            functionName: "getPair",
+            args: [tokenA, tokenB],
+          });
+
+          if (pair === ZERO_ADDRESS) {
+            return {
+              pair,
+              token0: tokenA,
+              token1: tokenB,
+              reserve0: 0n,
+              reserve1: 0n,
+              totalSupply: 0n,
+              userLp: 0n,
+            };
+          }
+
+          const [token0, token1, reserves, totalSupply, userLp] =
+            await Promise.all([
+              publicClient.readContract({
+                address: pair,
+                abi: uniswapV2PairAbi,
+                functionName: "token0",
+              }),
+              publicClient.readContract({
+                address: pair,
+                abi: uniswapV2PairAbi,
+                functionName: "token1",
+              }),
+              publicClient.readContract({
+                address: pair,
+                abi: uniswapV2PairAbi,
+                functionName: "getReserves",
+              }),
+              publicClient.readContract({
+                address: pair,
+                abi: uniswapV2PairAbi,
+                functionName: "totalSupply",
+              }),
+              address
+                ? publicClient.readContract({
+                    address: pair,
+                    abi: uniswapV2PairAbi,
+                    functionName: "balanceOf",
+                    args: [address],
+                  })
+                : Promise.resolve(0n),
+            ]);
+
+          return {
+            pair,
+            token0,
+            token1,
+            reserve0: reserves[0],
+            reserve1: reserves[1],
+            totalSupply,
+            userLp,
+          };
+        })
+      );
+
+      return rows;
+    },
+    staleTime: 15_000,
+  });
 
   const filtered = useMemo(() => {
-    if (!query) return mockPools;
-    return mockPools.filter((p) =>
-      p.pair.toLowerCase().includes(query.toLowerCase())
-    );
-  }, [query]);
+    const list = pools.data ?? [];
+    if (!query) return list;
+    const q = query.toLowerCase();
+    return list.filter((p) => {
+      const k0 = tokenKeyFromAddress(p.token0) ?? p.token0.slice(0, 6);
+      const k1 = tokenKeyFromAddress(p.token1) ?? p.token1.slice(0, 6);
+      return `${k0}/${k1}`.toLowerCase().includes(q);
+    });
+  }, [query, pools.data]);
+
+  const selectedLabel = useMemo(() => {
+    if (!selectedTokens) return "";
+    const k0 = tokenKeyFromAddress(selectedTokens.token0) ?? "Token0";
+    const k1 = tokenKeyFromAddress(selectedTokens.token1) ?? "Token1";
+    return `${k0} / ${k1}`;
+  }, [selectedTokens]);
+
+  const getDecimals = (token: Address) => {
+    const key = tokenKeyFromAddress(token);
+    if (!key) return 18;
+    const info = tokenInfoByKey[key];
+    return info?.decimals ?? 18;
+  };
+
+  const formatReserve = (token: Address, amount: bigint) =>
+    formatAmount(amount, getDecimals(token), 6);
 
   return (
     <div className={s.page}>
@@ -38,185 +172,103 @@ export default function PoolsPage() {
         <GradientTitle className={s.title}>Thorra Pools</GradientTitle>
 
         <Stack>
-          {/* Filters */}
           <div className={clsx(s.box, s.filters)}>
             <div className={s.filters__left}>
               <span className={s.filters__label}>Search</span>
               <Input
                 className={clsx(s.input, s.filters__input)}
-                placeholder="Pool name (e.g. VET / XXX)"
+                placeholder="Pool name (e.g. ETH / USDC)"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 unstyle
               />
             </div>
-            <div className={s.filters__right}>
-              <Button
-                className={s.btnSm}
-                variant="chip"
-                onClick={() => setCreateOpen(true)}
-              >
-                + Create Pool
-              </Button>
-            </div>
           </div>
 
-          {/* Table */}
           <Table wrapClassName={s.box}>
             <thead>
               <tr>
                 <th>Pool</th>
                 <th>TVL</th>
-                <th>APR</th>
-                <th>Your Share</th>
+                <th>Assets</th>
                 <th className={s.right}>Actions</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((p) => (
-                <tr key={p.id}>
-                  <td className={s.pair}>
-                    <Link to={`/pools/${p.id}`}>{p.pair}</Link>
-                  </td>
-                  <td>${p.tvl.toLocaleString()}</td>
-                  <td>{p.apr.toFixed(2)}%</td>
-                  <td>{p.yourShare.toFixed(2)}%</td>
-                  <td className={clsx(s.right)}>
-                    <div className={s.actions}>
-                      <Button
-                        variant="chip"
-                        onClick={() => {
-                          // Prepare selection; keep modal hidden for now
-                          setActionPool(p.id);
-                          setActiveTab("deposit");
-                        }}
-                      >
-                        Manage
-                      </Button>
-                    </div>
+              {filtered.length === 0 ? (
+                <tr>
+                  <td colSpan={4} style={{ opacity: 0.7 }}>
+                    {pools.isLoading ? "Loading…" : "No pools yet."}
                   </td>
                 </tr>
-              ))}
+              ) : (
+                filtered.map((p) => {
+                  const k0 = tokenKeyFromAddress(p.token0) ?? "Token0";
+                  const k1 = tokenKeyFromAddress(p.token1) ?? "Token1";
+                  return (
+                    <tr key={`${p.token0}-${p.token1}`}>
+                      <td className={s.pair}>{`${k0} / ${k1}`}</td>
+                      <td>--</td>
+                      <td>
+                        {p.pair === ZERO_ADDRESS ? (
+                          <span style={{ opacity: 0.7 }}>--</span>
+                        ) : (
+                          <>
+                            {formatReserve(p.token0, p.reserve0)} {k0} •{" "}
+                            {formatReserve(p.token1, p.reserve1)} {k1}
+                          </>
+                        )}
+                      </td>
+                      <td className={clsx(s.right)}>
+                        <div className={s.actions}>
+                          <Button
+                            variant="chip"
+                            onClick={() => {
+                              setSelectedTokens({
+                                pair: p.pair,
+                                token0: p.token0,
+                                token1: p.token1,
+                              });
+                            }}
+                          >
+                            Add Liquidity
+                          </Button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })
+              )}
             </tbody>
           </Table>
         </Stack>
       </Card>
 
-      {/* Create Pool Modal */}
       <Modal
-        open={createOpen || false}
-        onClose={() => setCreateOpen(false)}
-        title="Create New Pool"
-      >
-        <div className={s.inlinePanel__grid}>
-          <label className={s.amount}>
-            <strong className={s.amount__title}>Token A Symbol</strong>
-            <Input
-              className={s.amount__input}
-              placeholder="e.g. VET"
-              value={newPairA}
-              onChange={(e) => setNewPairA(e.target.value)}
-              unstyle
-            />
-          </label>
-          <label className={s.amount}>
-            <strong className={s.amount__title}>Token B Symbol</strong>
-            <Input
-              className={s.amount__input}
-              placeholder="e.g. VVUSD"
-              value={newPairB}
-              onChange={(e) => setNewPairB(e.target.value)}
-              unstyle
-            />
-          </label>
-          <div className={s.inlinePanel__cta}>
-            <Button
-              className={s.btnFull}
-              variant="chip"
-              onClick={() => {
-                if (!newPairA || !newPairB) return;
-                const id = String(
-                  Math.max(...mockPools.map((p) => Number(p.id))) + 1
-                );
-                const pair = `${newPairA.trim().toUpperCase()} / ${newPairB.trim().toUpperCase()}`;
-                mockPools.push({ id, pair, apr: 0, tvl: 0, yourShare: 0 });
-                setCreateOpen(false);
-                setNewPairA("");
-                setNewPairB("");
-                navigate(`/pools/${id}`);
-              }}
-            >
-              Create Pool
-            </Button>
-          </div>
-        </div>
-      </Modal>
-
-      {/* Manage Modal (hidden for now) */}
-      <Modal
-        open={false}
+        open={!!selectedTokens}
         onClose={() => {
-          setActionPool(null);
-          setAmountA("");
-          setAmountB("");
+          setSelectedTokens(null);
         }}
-        title="Manage Pool"
+        title={
+          selectedTokens
+            ? `Add Liquidity: ${selectedLabel || "Pair"}`
+            : "Add Liquidity"
+        }
+        variant="dark"
       >
-        {(() => {
-          const pool = mockPools.find((pp) => pp.id === actionPool);
-          return (
-            <div>
-              <div style={{ marginBottom: 8 }}>
-                <strong>{pool ? pool.pair : "Select a pool"}</strong>
-                {pool && (
-                  <div style={{ opacity: 0.8, fontSize: 12 }}>
-                    TVL: ${pool.tvl.toLocaleString()} • APR:{" "}
-                    {pool.apr.toFixed(2)}% • Your Share:{" "}
-                    {pool.yourShare.toFixed(2)}%
-                  </div>
-                )}
-              </div>
-              <Tabs
-                items={[
-                  { key: "deposit", label: "Deposit" },
-                  { key: "withdraw", label: "Withdraw" },
-                ]}
-                activeKey={activeTab}
-                onChange={(key) => setActiveTab(key as Tab)}
-                ariaLabel="Manage pool tabs"
-              />
-              <div className={s.inlinePanel__grid}>
-                <label className={s.amount}>
-                  <strong className={s.amount__title}>Token A</strong>
-                  <Input
-                    className={s.amount__input}
-                    placeholder="0"
-                    value={amountA}
-                    onChange={(e) => setAmountA(e.target.value)}
-                    unstyle
-                  />
-                </label>
-                <label className={s.amount}>
-                  <strong className={s.amount__title}>Token B</strong>
-                  <Input
-                    className={s.amount__input}
-                    placeholder="0"
-                    value={amountB}
-                    onChange={(e) => setAmountB(e.target.value)}
-                    unstyle
-                  />
-                </label>
-                <div className={s.inlinePanel__cta}>
-                  <Button className={s.btnFull} variant="chip">
-                    {activeTab === "deposit"
-                      ? "Add Liquidity"
-                      : "Remove Liquidity"}
-                  </Button>
-                </div>
-              </div>
-            </div>
-          );
-        })()}
+        {selectedTokens ? (
+          <LiquidityManager
+            mode="add"
+            pair={selectedTokens.pair}
+            token0={selectedTokens.token0}
+            token1={selectedTokens.token1}
+            onCancel={() => setSelectedTokens(null)}
+            onDone={async () => {
+              await pools.refetch();
+              setSelectedTokens(null);
+            }}
+          />
+        ) : null}
       </Modal>
     </div>
   );

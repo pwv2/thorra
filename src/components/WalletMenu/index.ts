@@ -1,0 +1,2 @@
+export { WalletMenu } from "./WalletMenu";
+

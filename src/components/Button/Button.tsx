@@ -8,6 +8,8 @@ interface ButtonProps {
   disabled?: boolean;
   variant?: "p1" | "p2" | "chip";
   outerClassName?: string;
+  loading?: boolean;
+  loadingText?: string;
 }
 
 const Button = ({
@@ -17,18 +19,24 @@ const Button = ({
   className,
   outerClassName,
   variant = "p1",
+  loading = false,
+  loadingText,
 }: ButtonProps) => {
   return (
     <button
+      type="button"
       className={clsx(s.button, outerClassName, {
         [s.p1]: variant === "p1",
         [s.p2]: variant === "p2",
         [s.chip]: variant === "chip",
       })}
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || loading}
     >
-      <div className={clsx(s.button__inner, className)}>{children}</div>
+      <div className={clsx(s.button__inner, className)}>
+        {loading && <span className={s.spinner} aria-hidden="true" />}
+        <span>{loading ? (loadingText ?? children) : children}</span>
+      </div>
     </button>
   );
 };

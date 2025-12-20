@@ -1,6 +1,7 @@
 import clsx from "clsx";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import IconLogo from "../../assets/logo.svg?react";
+import { WalletMenu } from "~/components/WalletMenu";
 import s from "./DappLayout.module.scss";
 
 export default function PageLayout() {
@@ -40,30 +41,14 @@ export default function PageLayout() {
               Markets
             </Link>
             <Link
-              className={clsx(s.nav__link, isActive("/vvusd") && s.active)}
-              to="/vvusd"
-            >
-              VVUSD
-            </Link>
-            <Link
               className={clsx(s.nav__link, isActive("/dashboard") && s.active)}
               to="/dashboard"
             >
               Dashboard
             </Link>
-            <Link
-              className={clsx(s.nav__link, isActive("/points") && s.active)}
-              to="/points"
-            >
-              Points
-            </Link>
-            <Link
-              className={clsx(s.nav__link, isActive("/bridge") && s.active)}
-              to="/bridge"
-            >
-              Bridge
-            </Link>
-            <div className={s.nav__link}>ThorraScan</div>
+          </div>
+          <div className={s.nav__right}>
+            <WalletMenu />
           </div>
         </div>
       </nav>
